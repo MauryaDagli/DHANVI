@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A private archive, made with intention.">
+  <title>Private File: Dhanvi</title>
+
+  <!-- Google Fonts: Elegant serif + clean sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       FLOATING MUSIC BUTTON
+       ═══════════════════════════════════════════════════ -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle music" title="Toggle music">
+    <svg id="music-icon-off" class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      <line x1="1" y1="1" x2="23" y2="23" stroke-width="2"/>
+    </svg>
+    <svg id="music-icon-on" class="music-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </svg>
+  </button>
+  
+
+  <!-- ════════════════════════════════════════════
+       AUDIO ELEMENT
+       *** CHANGE YOUR AUDIO SOURCE HERE ***
+       Replace the src with your own .mp3 file path
+  -->
+  <audio id="bg-music" loop autoplay preload="auto">
+    <!-- ★ AUDIO SOURCE PLACEHOLDER — replace with your .mp3 file ★ -->
+    <source src="audio/audio_1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FLOATING PARTICLES CANVAS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════
+       1. LOCK SCREEN / ENTRY SCREEN
+       ═══════════════════════════════════════════════════ -->
+  <section id="lock-screen" class="lock-screen">
+    <div class="lock-content">
+      <div class="lock-ornament">✦</div>
+      <p class="lock-poetic-line">
+        Some things are kept hidden,<br>
+        not because they're secrets —<br>
+        but because they're sacred.
+      </p>
+
+      <div class="lock-input-group">
+        <label for="password-input" class="lock-label">Enter the passphrase</label>
+        <input
+          type="password"
+          id="password-input"
+          class="lock-input"
+          placeholder="Enter Password"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button id="unlock-btn" class="lock-btn">Open the archive</button>
+        <p id="error-msg" class="lock-error"></p>
+      </div>
+
+      <!-- ★ HINT — Archive Hint #01 ★ -->
+      <div class="lock-hint">
+        <span class="hint-label">Archive Hint #01</span>
+        <p class="hint-poem">
+          "Not the day I met you.<br>
+          Not the day I liked you.<br>
+          The exact moment our story stopped being only mine."
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <nav id="navbar" class="navbar hidden">
+    <div class="nav-brand">Dhanvi</div>
+    <div class="nav-links">
+      <button id="nav-archive" class="nav-link active">The Archive</button>
+      <button id="nav-why-archive" class="nav-link locked" title="Locked">
+        <span class="nav-lock-icon">🔒</span> <span id="why-arch-text">Locked</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="view-container" class="hidden">
+  <!-- ═══════════════════════════════════════════════════
+       2. MAIN CONTENT — Interactive Journey
+       (hidden until password unlocks)
+       ═══════════════════════════════════════════════════ -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- ── PROGRESS BAR (sticky top) ── -->
+    <div id="progress-bar" class="progress-bar hidden">
+      <p class="progress-label">Archive Progress</p>
+      <div class="progress-circles">
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         INTRO SCREEN
+         ═══════════════════════════════════ -->
+    <div class="journey-step active" id="step-intro">
+      <div class="step-inner">
+        <div class="step-ornament">✦</div>
+        <h1 class="intro-name">Dhanvi...</h1>
+        <p class="intro-text">
+          You spend a lot of time understanding everyone else.
+        </p>
+        <p class="intro-text">
+          Tonight everyone decided to understand you.
+        </p>
+        <button class="journey-btn" id="btn-begin">Begin Recovery</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         STEP 1 — Missing Item Detected
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-1">
+      <div class="step-inner">
+        <p class="step-label">File Recovery</p>
+        <h2 class="step-title">Missing Item Detected</h2>
+        <p class="step-text">
+          The archive system detected that something important is missing.
+        </p>
+
+        <!-- EDIT CLUE #01 HERE -->
+        <div class="clue-box">
+          <div class="clue-header">
+            <span class="clue-lock">🔒</span>
+            <span class="clue-number">CLUE #01</span>
+          </div>
+          <p class="clue-text">
+            "You hate to travel in that."
+          </p>
+          <p class="clue-hint">Some answers feel safe.</p>
+        </div>
+
+        <button class="journey-btn step-btn">I found it</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         IMAGE 1 (between Step 1 and Step 2)
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-img1">
+      <div class="step-inner">
+        <div class="image-frame">
+          <!-- EDIT IMAGE 1 HERE — replace src with your image path -->
+          <img
+            src="images/img_1.jpg"
+            alt="A memory worth keeping"
+            class="reveal-image"
+            onerror="this.parentElement.classList.add('img-missing')"
+          >
+          <div class="image-placeholder-text">IMAGE 1 HERE</div>
+        </div>
+        <button class="journey-btn step-btn img-continue-btn">Continue</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         STEP 2 — Recovery Successful
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-2">
+      <div class="step-inner">
+        <p class="step-label">File Recovery</p>
+        <h2 class="step-title">Recovery Successful</h2>
+        <p class="step-text">
+          Something important was recovered.
+        </p>
+
+        <!-- EDIT CLUE #02 HERE -->
+        <div class="clue-box">
+          <div class="clue-header">
+            <span class="clue-lock">🔒</span>
+            <span class="clue-number">CLUE #02</span>
+          </div>
+          <p class="clue-text">
+            "Have you heard the news? The next clue is
+            where you keep the shoes."
+          </p>
+          
+        </div>
+
+        <button class="journey-btn step-btn">I found it</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         STEP 3 — Observation Log
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-3">
+      <div class="step-inner">
+        <p class="step-label">File Recovery</p>
+        <h2 class="step-title">Observation Log</h2>
+        <p class="step-text">
+          Some things deserve attention even if people forget to celebrate them.
+        </p>
+
+        <!-- EDIT CLUE #03 HERE -->
+        <div class="clue-box">
+          <div class="clue-header">
+            <span class="clue-lock">🔒</span>
+            <span class="clue-number">CLUE #03</span>
+          </div>
+          <p class="clue-text">
+            "You visit this place every day without noticing how ordinary and disgusting it feels."
+          </p>
+          <p class="clue-hint">Ordinary places hide important things.</p>
+        </div>
+
+        <button class="journey-btn step-btn">I found it</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         IMAGE 2 (between Step 3 and Step 4)
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-img2">
+      <div class="step-inner">
+        <div class="image-frame">
+          <!-- EDIT IMAGE 2 HERE — replace src with your image path -->
+          <img
+            src="images/img_2.jpg"
+            alt="A moment frozen in time"
+            class="reveal-image"
+            onerror="this.parentElement.classList.add('img-missing')"
+          >
+          <div class="image-placeholder-text">IMAGE 2 HERE</div>
+        </div>
+        <button class="journey-btn step-btn img-continue-btn">Continue</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         STEP 4 — Memory Recovery
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-4">
+      <div class="step-inner">
+        <p class="step-label">File Recovery</p>
+        <h2 class="step-title">Memory Recovery</h2>
+        <p class="step-text">
+          Late-night thoughts tend to leave evidence behind.
+        </p>
+
+        <!-- EDIT CLUE #04 HERE -->
+        <div class="clue-box">
+          <div class="clue-header">
+            <span class="clue-lock">🔒</span>
+            <span class="clue-number">CLUE #04</span>
+          </div>
+          <p class="clue-text">
+            "Just remove any letter from ur identity there u can find ur next mystry."
+          </p>
+          
+        </div>
+
+        <button class="journey-btn step-btn">I found it</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         STEP 5 — Final Recovery
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-5">
+      <div class="step-inner">
+        <p class="step-label">File Recovery</p>
+        <h2 class="step-title">Final Recovery</h2>
+        <p class="step-text">
+          One final item remains missing.
+        </p>
+
+        <!-- EDIT CLUE #05 HERE -->
+        <div class="clue-box">
+          <div class="clue-header">
+            <span class="clue-lock">🔒</span>
+            <span class="clue-number">CLUE #05</span>
+          </div>
+          <p class="clue-text">
+            "Go to the place where you pass allday"
+          </p>
+        </div>
+
+        <button class="journey-btn step-btn">Recovery Complete</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         IMAGE 3 (before final screen)
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-img3">
+      <div class="step-inner">
+        <div class="image-frame">
+          <!-- EDIT IMAGE 3 HERE — replace src with your image path -->
+          <img
+            src="images/img_3.jpg"
+            alt="One for the archive"
+            class="reveal-image"
+            onerror="this.parentElement.classList.add('img-missing')"
+          >
+          <div class="image-placeholder-text">IMAGE 3 HERE</div>
+        </div>
+        <button class="journey-btn step-btn img-continue-btn">Continue</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════
+         FINAL SCREEN — Archive Complete
+         ═══════════════════════════════════ -->
+    <div class="journey-step" id="step-final">
+      <div class="step-inner final-inner">
+        <div class="step-ornament">✦</div>
+        <p class="final-label">End of Archive</p>
+        <h2 class="final-title">Archive Complete</h2>
+
+        <div class="final-message">
+          <p>You found every missing piece.</p>
+          <p>
+            But the real surprise was never hidden in the clues.
+          </p>
+          <p>
+            It was hidden in the attention.
+          </p>
+        </div>
+
+        <button id="final-reveal-btn" class="journey-btn final-btn">
+          One Last Thing
+        </button>
+
+        <div id="final-hidden" class="final-hidden hidden">
+          <!-- EDIT FINAL MESSAGE HERE -->
+          <p class="final-hidden-text">
+            FINAL MESSAGE PLACEHOLDER
+          </p>
+          <button id="go-to-why-archive-btn" class="journey-btn final-btn" style="margin-top: 2rem;">
+            Go to Why Archive
+          </button>
+        </div>
+
+        <div class="final-footer">
+          <div class="footer-ornament">— ✦ —</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+       WHY ARCHIVE SECTION
+       ═══════════════════════════════════════════════════ -->
+  <section id="why-archive-section" class="hidden wa-container">
+    <!-- Reasons -->
+    <div class="wa-section">
+      <div class="wa-section-header">
+        <span class="wa-section-icon">✦</span>
+        <span class="wa-section-label">Archive #01</span>
+      </div>
+      <h2 class="wa-section-title">Reasons</h2>
+      <p class="wa-section-desc">Because you keep asking this question.</p>
+      <div id="reason-card" class="wa-reason-card">
+        <div style="width: 100%;">
+          <p id="reason-text" class="wa-reason-text"></p>
+          <p id="reason-status" class="wa-reason-status" style="display:none;"></p>
+          <div class="wa-counter-row">
+            <span class="wa-counter"><span id="reason-counter"></span> / <span id="reason-total"></span></span>
+            <button id="reason-next-btn" class="wa-btn">Next Reason</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QA -->
+    <div class="wa-section">
+      <div class="wa-section-header">
+        <span class="wa-section-icon">✦</span>
+        <span class="wa-section-label">Archive #02</span>
+      </div>
+      <h2 class="wa-section-title">Q&A Archive</h2>
+      <p class="wa-section-desc">Questions asked. Answers given.</p>
+      <div class="qa-search-wrapper">
+        <input type="text" id="qa-search-input" class="qa-search-input" placeholder="Search a question...">
+        <div id="qa-suggestions" class="qa-suggestions"></div>
+      </div>
+      <div id="qa-suggested-list" class="qa-suggested-list"></div>
+      <div id="qa-answer-box" class="qa-answer-box">
+        <p id="qa-answer-q" class="qa-answer-q"></p>
+        <p id="qa-answer-a" class="qa-answer-a"></p>
+      </div>
+      <div class="wa-counter-row">
+        <span class="wa-counter">Viewed: <span id="qa-counter">0</span> / <span id="qa-total"></span></span>
+        <button id="qa-random-btn" class="wa-btn wa-btn-outline">Random Question</button>
+      </div>
+    </div>
+
+    <!-- Observations -->
+    <div class="wa-section">
+      <div class="wa-section-header">
+        <span class="wa-section-icon">✦</span>
+        <span class="wa-section-label">Archive #03</span>
+      </div>
+      <h2 class="wa-section-title">Observations</h2>
+      <p class="wa-section-desc">Things noticed when you weren't looking.</p>
+      <div id="obs-card" class="wa-obs-card">
+        <div style="width: 100%;">
+          <p class="wa-obs-prefix">LOG ENTRY</p>
+          <p id="obs-text" class="wa-obs-text"></p>
+          <p id="obs-status" class="wa-obs-status" style="display:none;"></p>
+          <div class="wa-counter-row">
+            <span class="wa-counter"><span id="obs-counter"></span> / <span id="obs-total"></span></span>
+            <button id="obs-next-btn" class="wa-btn wa-btn-outline">Next Observation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
